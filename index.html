@@ -53,6 +53,17 @@
         <button class="menu__button" type="button" data-category="todo">次にやることリスト</button>
       </nav>
 
+      <section class="dashboard-panel" aria-labelledby="dashboard-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">DASHBOARD</p>
+            <h2 id="dashboard-title">愛車コンディション</h2>
+          </div>
+        </div>
+
+        <div id="dashboard-grid" class="dashboard-grid" aria-live="polite"></div>
+      </section>
+
       <section class="latest-panel" aria-labelledby="latest-title">
         <div class="panel-heading">
           <div>
@@ -91,6 +102,8 @@
             <input id="record-title" type="text" required placeholder="例：手洗い洗車" />
           </label>
 
+          <div id="detail-fields" class="detail-fields"></div>
+
           <label>
             メモ
             <textarea id="record-note" rows="4" placeholder="作業内容、次回の目安、気づいたことなど"></textarea>
@@ -102,9 +115,45 @@
           </div>
         </form>
 
+        <div class="list-tools">
+          <label>
+            検索
+            <input id="record-search" type="search" placeholder="キーワードで探す" />
+          </label>
+          <label>
+            並び替え
+            <select id="record-sort">
+              <option value="date-desc">新しい順</option>
+              <option value="date-asc">古い順</option>
+              <option value="mileage-desc">走行距離が多い順</option>
+            </select>
+          </label>
+        </div>
+
         <div id="records-list" class="records-list" aria-live="polite"></div>
       </section>
+
+      <section id="backup-panel" class="backup-panel" aria-labelledby="backup-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">BACKUP</p>
+            <h2 id="backup-title">データ保管</h2>
+          </div>
+        </div>
+
+        <div class="backup-actions">
+          <button id="export-data" class="button button--ghost" type="button">書き出し</button>
+          <button id="import-data" class="button button--primary" type="button">読み込み</button>
+          <input id="import-file" type="file" accept="application/json" hidden />
+        </div>
+      </section>
     </main>
+
+    <nav class="bottom-nav" aria-label="クイック操作">
+      <button id="home-button" type="button">ホーム</button>
+      <button id="quick-add-button" class="bottom-nav__primary" type="button">＋記録</button>
+      <button id="backup-button" type="button">保管</button>
+    </nav>
 
     <script src="app.js"></script>
   </body>
