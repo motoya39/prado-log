@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PRADO LOG</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div class="hero__topline">
+          <span class="hero__badge">LAND CRUISER PRADO 150</span>
+          <span class="hero__status">OWNER'S LOG</span>
+        </div>
+
+        <h1>PRADO LOG</h1>
+        <p class="hero__lead">愛車のコンディションと整備履歴を、iPhoneで見やすく管理。</p>
+
+        <section class="profile-card" aria-labelledby="profile-title">
+          <div>
+            <p class="section-label">MY PRADO</p>
+            <h2 id="profile-title">ランドクルーザープラド150</h2>
+          </div>
+
+          <div class="prado-photo">
+            <img src="images/prado.jpg" alt="ランドクルーザープラド150の実車写真" />
+          </div>
+
+          <dl class="profile-grid">
+            <div>
+              <dt>年式</dt>
+              <dd>2019年2月式</dd>
+            </div>
+            <div>
+              <dt>エンジン</dt>
+              <dd>ディーゼル</dd>
+            </div>
+            <div>
+              <dt>ボディカラー</dt>
+              <dd>パールホワイト</dd>
+            </div>
+          </dl>
+        </section>
+      </header>
+
+      <nav class="menu" aria-label="記録メニュー">
+        <button class="menu__button" type="button" data-category="wash">洗車記録</button>
+        <button class="menu__button" type="button" data-category="adblue">AdBlue補充記録</button>
+        <button class="menu__button" type="button" data-category="oil">オイル交換・点検記録</button>
+        <button class="menu__button" type="button" data-category="pressure">タイヤ空気圧メモ</button>
+        <button class="menu__button" type="button" data-category="custom">カスタム履歴</button>
+        <button class="menu__button" type="button" data-category="todo">次にやることリスト</button>
+      </nav>
+
+      <section class="latest-panel" aria-labelledby="latest-title">
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">RECENT</p>
+            <h2 id="latest-title">最新の記録3件</h2>
+          </div>
+        </div>
+
+        <div id="latest-list" class="records-list records-list--compact" aria-live="polite"></div>
+      </section>
+
+      <section id="log-panel" class="log-panel" aria-labelledby="current-title" hidden>
+        <div class="panel-heading">
+          <div>
+            <p class="section-label">LOG BOOK</p>
+            <h2 id="current-title">洗車記録</h2>
+          </div>
+          <p id="record-count" class="record-count">0件</p>
+        </div>
+
+        <form id="record-form" class="record-form">
+          <input id="editing-id" type="hidden" />
+
+          <label>
+            日付
+            <input id="record-date" type="date" required />
+          </label>
+
+          <label>
+            走行距離
+            <input id="record-mileage" type="number" inputmode="numeric" min="0" placeholder="例：45200" />
+          </label>
+
+          <label>
+            内容
+            <input id="record-title" type="text" required placeholder="例：手洗い洗車" />
+          </label>
+
+          <label>
+            メモ
+            <textarea id="record-note" rows="4" placeholder="作業内容、次回の目安、気づいたことなど"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button id="cancel-edit" class="button button--ghost" type="button" hidden>キャンセル</button>
+            <button id="save-record" class="button button--primary" type="submit">記録を追加</button>
+          </div>
+        </form>
+
+        <div id="records-list" class="records-list" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

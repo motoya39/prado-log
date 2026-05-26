@@ -1,0 +1,400 @@
+/* 全体の色と余白を決めます。スマホで見やすい幅を中心にしています。 */
+:root {
+  --black: #070809;
+  --gunmetal: #171b1f;
+  --gunmetal-light: #252b31;
+  --white: #f7f8f8;
+  --muted: #aab1b8;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #d9dde0;
+  --danger: #ff6b6b;
+  --shadow: 0 18px 42px rgba(0, 0, 0, 0.38);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top left, rgba(255, 255, 255, 0.12), transparent 34rem),
+    linear-gradient(160deg, #020303 0%, #101317 48%, #050607 100%);
+  color: var(--white);
+  font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.app-shell {
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 18px 16px 36px;
+}
+
+.hero {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.hero__topline,
+.panel-heading,
+.form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hero__badge,
+.hero__status,
+.section-label,
+.record-count {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.hero__badge,
+.hero__status {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+h1,
+h2,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin: 20px 0 8px;
+  font-size: clamp(38px, 12vw, 56px);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+h2 {
+  margin: 5px 0 0;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.hero__lead {
+  margin-bottom: 18px;
+  color: #d3d6d9;
+  line-height: 1.7;
+}
+
+.profile-card,
+.latest-panel,
+.log-panel,
+.record-card {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: linear-gradient(145deg, rgba(37, 43, 49, 0.94), rgba(11, 13, 15, 0.96));
+  box-shadow: var(--shadow);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.profile-card {
+  position: relative;
+  overflow: hidden;
+  padding: 18px;
+}
+
+.profile-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  transform: translateX(-35%);
+}
+
+/* 実車写真を横長カードとして表示します。大きな写真でも崩れないようにします。 */
+.prado-photo {
+  position: relative;
+  margin: 18px 0 12px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  aspect-ratio: 16 / 9;
+  background: #090b0d;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.45), 0 14px 28px rgba(0, 0, 0, 0.28);
+}
+
+.prado-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.05), rgba(0, 0, 0, 0.24));
+}
+
+.prado-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin: 0;
+}
+
+.profile-grid div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.menu__button,
+.button {
+  min-height: 58px;
+  border: 0;
+  border-radius: 8px;
+  color: var(--white);
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+
+.menu__button {
+  padding: 14px 12px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  text-align: left;
+}
+
+.menu__button.is-active {
+  border-color: rgba(255, 255, 255, 0.56);
+  background: linear-gradient(135deg, #3a4148, #111417);
+}
+
+.menu__button:active,
+.button:active {
+  transform: scale(0.98);
+}
+
+.log-panel {
+  padding: 16px;
+}
+
+.latest-panel {
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.record-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(4, 5, 6, 0.78);
+  color: var(--white);
+  outline: none;
+  min-height: 56px;
+  padding: 16px;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  border-color: rgba(255, 255, 255, 0.62);
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.button {
+  padding: 0 16px;
+}
+
+.button--primary {
+  flex: 1;
+  background: linear-gradient(135deg, #f8f9f9, #aeb5ba);
+  color: #080a0b;
+}
+
+.button--ghost {
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.records-list {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.records-list--compact {
+  margin-top: 14px;
+}
+
+.record-card {
+  padding: 14px;
+  box-shadow: none;
+}
+
+.record-card--compact {
+  padding: 13px;
+}
+
+.record-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.record-card__main {
+  display: grid;
+  gap: 10px;
+}
+
+.record-card__title {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.record-card--compact .record-card__title {
+  margin-bottom: 0;
+  font-size: 16px;
+}
+
+.record-card.is-complete {
+  opacity: 0.72;
+}
+
+.record-card.is-complete .record-card__title {
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.complete-control {
+  display: flex;
+  grid-template-columns: none;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--white);
+  font-size: 13px;
+}
+
+.complete-control input {
+  width: 24px;
+  height: 24px;
+  min-height: 24px;
+  accent-color: var(--accent);
+}
+
+.record-card__note {
+  margin: 0;
+  color: #d6d9dc;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.record-card__actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.record-card__actions button {
+  min-height: 52px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.record-card__actions .delete-button {
+  color: #ffd7d7;
+  border-color: rgba(255, 107, 107, 0.35);
+}
+
+.empty-state {
+  padding: 22px 14px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.7;
+}
+
+@media (min-width: 430px) {
+  .profile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .profile-grid div {
+    display: block;
+  }
+
+  dd {
+    margin-top: 5px;
+  }
+}
