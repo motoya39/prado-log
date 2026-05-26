@@ -520,3 +520,60 @@ textarea:focus {
     margin-top: 5px;
   }
 }
+
+
+body {
+    overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+    max-width: 100%;
+}
+
+.hero__topline,
+.panel-heading,
+.form-actions {
+    flex-wrap: wrap;
+}
+
+.log-panel {
+    overflow: hidden;
+}
+
+.record-form,
+.detail-fields,
+.list-tools {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+label,
+input,
+select,
+textarea,
+.button {
+    min-width: 0;
+}
+
+input[type="date"],
+input[type="number"],
+input[type="search"] {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+input[type="date"] {
+    line-height: 1.2;
+}
+
+.button--primary {
+    flex: 1 1 180px;
+}
+
+.button--ghost {
+    flex: 0 1 132px;
+}
