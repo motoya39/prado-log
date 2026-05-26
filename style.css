@@ -27,6 +27,7 @@ body {
 
 button,
 input,
+select,
 textarea {
   font: inherit;
 }
@@ -34,7 +35,7 @@ textarea {
 .app-shell {
   width: min(100%, 520px);
   margin: 0 auto;
-  padding: 18px 16px 36px;
+  padding: 18px 16px 104px;
 }
 
 .hero {
@@ -95,7 +96,9 @@ h2 {
 }
 
 .profile-card,
+.dashboard-panel,
 .latest-panel,
+.backup-panel,
 .log-panel,
 .record-card {
   border: 1px solid var(--line);
@@ -217,9 +220,51 @@ dd {
   padding: 16px;
 }
 
+.dashboard-panel {
+  padding: 16px;
+  margin: 18px 0;
+}
+
 .latest-panel {
   padding: 16px;
   margin-bottom: 18px;
+}
+
+.backup-panel {
+  padding: 16px;
+  margin-top: 18px;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.dashboard-item {
+  min-height: 118px;
+  padding: 13px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.dashboard-item p,
+.dashboard-item span {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.dashboard-item strong {
+  display: block;
+  margin: 8px 0 7px;
+  color: var(--white);
+  font-size: 20px;
+  line-height: 1.2;
 }
 
 .record-form {
@@ -237,6 +282,7 @@ label {
 }
 
 input,
+select,
 textarea {
   width: 100%;
   border: 1px solid var(--line);
@@ -248,14 +294,35 @@ textarea {
   padding: 16px;
 }
 
+select {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 24px, calc(100% - 14px) 24px;
+  background-repeat: no-repeat;
+  background-size: 6px 6px, 6px 6px;
+}
+
 textarea {
   resize: vertical;
 }
 
 input:focus,
+select:focus,
 textarea:focus {
   border-color: rgba(255, 255, 255, 0.62);
   box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.08);
+}
+
+.detail-fields,
+.list-tools {
+  display: grid;
+  gap: 12px;
+}
+
+.list-tools {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
 .button {
@@ -298,6 +365,23 @@ textarea:focus {
   gap: 8px;
   margin-bottom: 10px;
   color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.record-card__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.record-card__details span {
+  padding: 7px 9px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #d8dcdf;
+  background: rgba(255, 255, 255, 0.04);
   font-size: 12px;
   font-weight: 700;
 }
@@ -383,6 +467,44 @@ textarea:focus {
   color: var(--muted);
   text-align: center;
   line-height: 1.7;
+}
+
+.backup-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.bottom-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1fr;
+  gap: 10px;
+  width: min(100%, 520px);
+  margin: 0 auto;
+  padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--line);
+  background: rgba(5, 6, 7, 0.92);
+  backdrop-filter: blur(18px);
+}
+
+.bottom-nav button {
+  min-height: 54px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--white);
+  font-weight: 800;
+}
+
+.bottom-nav__primary {
+  background: linear-gradient(135deg, #f8f9f9, #aeb5ba) !important;
+  color: #080a0b !important;
 }
 
 @media (min-width: 430px) {
